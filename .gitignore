@@ -1,0 +1,13 @@
+# Auto-created at spike runtime — not committed
+spike/chroma_db/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Environment / secrets
+.env
+
+# NOTE: spike/results.json is intentionally NOT ignored — it is committed
+# so the actual spike output is visible without re-running anything.
