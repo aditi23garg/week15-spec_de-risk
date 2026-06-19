@@ -1,0 +1,23 @@
+# Bonus: Cloudairy Adaptation Notes
+
+**Date:** 16 June 2026 | **Author:** Aditi Garg
+
+This project's instructions called for the architecture and sequence diagrams to be produced in Cloudairy, a web-based AI diagramming tool. Cloudairy has no public API and cannot be driven programmatically or headlessly from this build environment, so it could not be used directly. As the instructions require when a specified web tool is inaccessible: the equivalent output was produced programmatically instead (Mermaid source in `architecture_diagram.mmd` / `sequence_diagram.mmd`, rendered to PNG via `render_diagrams.py` using matplotlib + networkx), and this document describes what Cloudairy would likely have produced from the same written design, and where that output would probably need correction.
+
+## What Cloudairy Would Likely Generate
+
+Given a text description of this pipeline ("a RAG system that retrieves from a vector store, calls an LLM, and drafts ticket replies"), an AI diagramming tool like Cloudairy would most likely produce a clean, evenly-spaced left-to-right flowchart with one box per major noun in the prompt — Document Store, Chunker, Embedder, Vector Store, LLM, Output — connected by uniform single-headed arrows, plus a separate, similarly auto-generated sequence diagram showing a generic request/response pattern between an actor and a backend.
+
+## What It Would Likely Get Wrong
+
+Three specific things this kind of tool tends to miss, based on how AI diagram generators typically interpret a short text prompt:
+
+**Missing the citation/faithfulness layer entirely.** An auto-generated diagram from a short prompt tends to compress "LLM call" and "answer shown to user" into a single step, because the prompt's nouns ("retrieve," "generate," "answer") map most obviously onto a chunker → embedder → vector store → LLM → output chain. The Citation Layer in this design — which scores faithfulness and relevance and attaches source citations *before* anything reaches the agent — is a deliberate, non-obvious architectural decision, not a renaming of the LLM step. A generic tool would likely draw a single arrow straight from "LLM" to "Output" and lose this entirely, which matters a great deal here since groundedness/faithfulness is this PRD's primary guardrail metric (see `TECHNICAL_DESIGN.md` Section 7).
+
+**Not distinguishing the bounded action as a separate, optional, human-gated branch.** "Draft Ticket Reply" is easy to describe in a sentence ("the system can also draft a reply"), which an auto-generated diagram would likely render as just another box in the main left-to-right chain, equal in visual weight to the core Q&A path. That would misrepresent the design's most important safety property: this action only fires on an explicit agent click, reuses the same retrieved context rather than running a fresh retrieval, and always requires human review before anything is sent. Collapsing it into the main flow would visually imply it is part of every request, when it is deliberately opt-in and never autonomous.
+
+**Likely wrong or oversimplified arrow directionality around the vector store.** Retrieval is bidirectional in practice — the retriever sends a query embedding to the vector store and receives chunks back — but a quick auto-generated flowchart from a text prompt often draws vector-store interactions as a single one-directional arrow ("Vector Store → Retriever" or "Retriever → Vector Store," but rarely both), because the underlying request/response pattern isn't explicit in a short verbal description. This matters less for a casual reader but would mislead an engineer trying to use the diagram to understand the actual call pattern, including where retrieval latency (KPI 4) is actually incurred.
+
+## Fixes Applied in This Project's Diagrams
+
+The Mermaid source files in this directory correct all three issues directly: the Citation Layer appears as its own explicit node between the LLM and the final Agent Output in `architecture_diagram.mmd`, with faithfulness/relevance scoring called out in its label; the Draft Ticket Reply node is visually distinguished with dashed edges and a styled fill color to signal "optional, gated path," and the accompanying sequence diagram wraps it in an explicit `opt` block with a note that it requires human review and cannot send or modify CRM records; and the sequence diagram shows the full round-trip between Retriever and ChromaDB as two distinct arrows (query out, chunks back), rather than a single implied connection. The `render_diagrams.py` PNG renderings preserve all three corrections — the bounded action is drawn with dashed arrows and an explanatory caption in both PNGs, matching the Mermaid source.

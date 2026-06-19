@@ -1,0 +1,31 @@
+%% Cloudairy adaptation: Mermaid source. Render at cloudairy.com or mermaid.live
+sequenceDiagram
+    actor Agent as Support Agent
+    participant API as Copilot API
+    participant Retriever
+    participant Chroma as ChromaDB
+    participant PA as Prompt Assembler
+    participant LLM as Claude Sonnet
+    participant CL as Citation Layer
+    participant TDA as Ticket Draft Action
+
+    Agent->>API: Ask question
+    API->>Retriever: RetrievalQuery(query_text, top_k=3)
+    Retriever->>Chroma: similarity_search(embedding)
+    Chroma-->>Retriever: top-3 DocumentChunks
+    Retriever-->>API: RetrievalResult
+    API->>PA: build PromptContext(query, chunks)
+    PA->>LLM: PromptContext
+    LLM-->>PA: LLMResponse(raw_text, tokens, latency)
+    PA->>CL: raw_text + retrieved chunks
+    CL->>CL: score faithfulness + relevance, attach citations
+    CL-->>Agent: CitedAnswer (grounded, with sources)
+
+    opt Agent clicks "Draft Reply"
+        Agent->>API: request draft ticket reply
+        API->>TDA: CitedAnswer + ticket metadata
+        TDA->>LLM: generate draft (reuses retrieved context)
+        LLM-->>TDA: draft_reply text
+        TDA-->>Agent: TicketDraftAction (requires_human_review=true)
+        Note over Agent,TDA: Agent must manually review and<br/>send via existing reply pathway.<br/>TDA cannot send or modify CRM.
+    end

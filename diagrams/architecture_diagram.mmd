@@ -1,0 +1,23 @@
+%% Cloudairy adaptation: Mermaid source. Render at cloudairy.com or mermaid.live
+flowchart LR
+    DS[Document Store<br/>Northwind KB - 20 markdown docs]
+    CH[Chunker<br/>Fixed-512 or Recursive splitter]
+    EM[Embedder<br/>all-MiniLM-L6-v2]
+    VDB[(ChromaDB<br/>Vector Store)]
+    RET[Retriever<br/>top-k similarity search]
+    PA[Prompt Assembler<br/>system + context + question]
+    LLM[LLM<br/>Claude Sonnet 4.6]
+    CL[Citation Layer<br/>faithfulness + relevance scoring]
+    TDA{Draft Ticket Reply<br/>Bounded Action}
+    AO[Agent Output<br/>Cited Answer to Support Agent]
+
+    DS --> CH --> EM --> VDB
+    RET --> VDB
+    VDB --> RET
+    RET --> PA --> LLM --> CL --> AO
+    CL -. agent clicks 'Draft Reply' .-> TDA
+    TDA -. requires human review .-> AO
+
+    style TDA fill:#fff3cd,stroke:#856404
+    style CL fill:#d4edda,stroke:#155724
+    style VDB fill:#d1ecf1,stroke:#0c5460
