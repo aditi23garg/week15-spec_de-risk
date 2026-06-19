@@ -1,0 +1,259 @@
+{
+  "corpus_doc_count": 20,
+  "embedding_method": "TF-IDF + TruncatedSVD (sandbox substitute for sentence-transformers/all-MiniLM-L6-v2; see header note)",
+  "fixed_chunking": {
+    "chunk_count": 29,
+    "hit_rate": 1.0,
+    "avg_latency_ms": 2.184,
+    "results": [
+      {
+        "id": "Q01",
+        "question": "What are the different billing plans available and their monthly prices?",
+        "ground_truth_source": "02_billing_plans.md",
+        "top_3_sources": [
+          "02_billing_plans.md",
+          "17_cancellation_refund_policy.md",
+          "03_subscription_changes.md"
+        ],
+        "hit": true,
+        "retrieval_latency_ms": 10.7
+      },
+      {
+        "id": "Q02",
+        "question": "How do I upgrade my subscription from the Starter plan to the Professional plan?",
+        "ground_truth_source": "03_subscription_changes.md",
+        "top_3_sources": [
+          "03_subscription_changes.md",
+          "02_billing_plans.md",
+          "03_subscription_changes.md"
+        ],
+        "hit": true,
+        "retrieval_latency_ms": 0.47
+      },
+      {
+        "id": "Q03",
+        "question": "What is Northwind's SLA uptime guarantee and what compensation is offered for downtime?",
+        "ground_truth_source": "05_sla_uptime.md",
+        "top_3_sources": [
+          "05_sla_uptime.md",
+          "01_product_overview.md",
+          "18_support_escalation_workflow.md"
+        ],
+        "hit": true,
+        "retrieval_latency_ms": 0.93
+      },
+      {
+        "id": "Q04",
+        "question": "How do I authenticate API requests and what are the rate limits per tier?",
+        "ground_truth_source": "06_api_auth_rate_limits.md",
+        "top_3_sources": [
+          "06_api_auth_rate_limits.md",
+          "02_billing_plans.md",
+          "18_support_escalation_workflow.md"
+        ],
+        "hit": true,
+        "retrieval_latency_ms": 1.36
+      },
+      {
+        "id": "Q05",
+        "question": "What permissions does the Agent role have compared to the Admin role?",
+        "ground_truth_source": "07_roles_permissions.md",
+        "top_3_sources": [
+          "07_roles_permissions.md",
+          "08_onboarding_checklist.md",
+          "08_onboarding_checklist.md"
+        ],
+        "hit": true,
+        "retrieval_latency_ms": 1.24
+      },
+      {
+        "id": "Q06",
+        "question": "How do I set up a new support agent in Northwind during onboarding?",
+        "ground_truth_source": "08_onboarding_checklist.md",
+        "top_3_sources": [
+          "08_onboarding_checklist.md",
+          "01_product_overview.md",
+          "07_roles_permissions.md"
+        ],
+        "hit": true,
+        "retrieval_latency_ms": 2.18
+      },
+      {
+        "id": "Q07",
+        "question": "What should I do if a customer reports that webhooks are not being delivered?",
+        "ground_truth_source": "11_troubleshooting_webhooks.md",
+        "top_3_sources": [
+          "11_troubleshooting_webhooks.md",
+          "03_subscription_changes.md",
+          "11_troubleshooting_webhooks.md"
+        ],
+        "hit": true,
+        "retrieval_latency_ms": 1.25
+      },
+      {
+        "id": "Q08",
+        "question": "How does Northwind handle GDPR data deletion requests?",
+        "ground_truth_source": "04_data_privacy_gdpr.md",
+        "top_3_sources": [
+          "04_data_privacy_gdpr.md",
+          "04_data_privacy_gdpr.md",
+          "16_security_whitepaper.md"
+        ],
+        "hit": true,
+        "retrieval_latency_ms": 1.29
+      },
+      {
+        "id": "Q09",
+        "question": "What were the breaking changes introduced in Northwind v2.0?",
+        "ground_truth_source": "13_changelog_v2.0.md",
+        "top_3_sources": [
+          "13_changelog_v2.0.md",
+          "14_changelog_v2.5.md",
+          "01_product_overview.md"
+        ],
+        "hit": true,
+        "retrieval_latency_ms": 1.18
+      },
+      {
+        "id": "Q10",
+        "question": "How long does a refund take to process after a cancellation?",
+        "ground_truth_source": "17_cancellation_refund_policy.md",
+        "top_3_sources": [
+          "17_cancellation_refund_policy.md",
+          "04_data_privacy_gdpr.md",
+          "17_cancellation_refund_policy.md"
+        ],
+        "hit": true,
+        "retrieval_latency_ms": 1.24
+      }
+    ]
+  },
+  "recursive_chunking": {
+    "chunk_count": 46,
+    "hit_rate": 1.0,
+    "avg_latency_ms": 1.559,
+    "results": [
+      {
+        "id": "Q01",
+        "question": "What are the different billing plans available and their monthly prices?",
+        "ground_truth_source": "02_billing_plans.md",
+        "top_3_sources": [
+          "02_billing_plans.md",
+          "17_cancellation_refund_policy.md",
+          "03_subscription_changes.md"
+        ],
+        "hit": true,
+        "retrieval_latency_ms": 3.89
+      },
+      {
+        "id": "Q02",
+        "question": "How do I upgrade my subscription from the Starter plan to the Professional plan?",
+        "ground_truth_source": "03_subscription_changes.md",
+        "top_3_sources": [
+          "03_subscription_changes.md",
+          "03_subscription_changes.md",
+          "02_billing_plans.md"
+        ],
+        "hit": true,
+        "retrieval_latency_ms": 1.23
+      },
+      {
+        "id": "Q03",
+        "question": "What is Northwind's SLA uptime guarantee and what compensation is offered for downtime?",
+        "ground_truth_source": "05_sla_uptime.md",
+        "top_3_sources": [
+          "05_sla_uptime.md",
+          "05_sla_uptime.md",
+          "01_product_overview.md"
+        ],
+        "hit": true,
+        "retrieval_latency_ms": 1.1
+      },
+      {
+        "id": "Q04",
+        "question": "How do I authenticate API requests and what are the rate limits per tier?",
+        "ground_truth_source": "06_api_auth_rate_limits.md",
+        "top_3_sources": [
+          "06_api_auth_rate_limits.md",
+          "18_support_escalation_workflow.md",
+          "18_support_escalation_workflow.md"
+        ],
+        "hit": true,
+        "retrieval_latency_ms": 1.23
+      },
+      {
+        "id": "Q05",
+        "question": "What permissions does the Agent role have compared to the Admin role?",
+        "ground_truth_source": "07_roles_permissions.md",
+        "top_3_sources": [
+          "07_roles_permissions.md",
+          "07_roles_permissions.md",
+          "08_onboarding_checklist.md"
+        ],
+        "hit": true,
+        "retrieval_latency_ms": 1.3
+      },
+      {
+        "id": "Q06",
+        "question": "How do I set up a new support agent in Northwind during onboarding?",
+        "ground_truth_source": "08_onboarding_checklist.md",
+        "top_3_sources": [
+          "08_onboarding_checklist.md",
+          "08_onboarding_checklist.md",
+          "07_roles_permissions.md"
+        ],
+        "hit": true,
+        "retrieval_latency_ms": 1.77
+      },
+      {
+        "id": "Q07",
+        "question": "What should I do if a customer reports that webhooks are not being delivered?",
+        "ground_truth_source": "11_troubleshooting_webhooks.md",
+        "top_3_sources": [
+          "11_troubleshooting_webhooks.md",
+          "11_troubleshooting_webhooks.md",
+          "11_troubleshooting_webhooks.md"
+        ],
+        "hit": true,
+        "retrieval_latency_ms": 1.64
+      },
+      {
+        "id": "Q08",
+        "question": "How does Northwind handle GDPR data deletion requests?",
+        "ground_truth_source": "04_data_privacy_gdpr.md",
+        "top_3_sources": [
+          "04_data_privacy_gdpr.md",
+          "04_data_privacy_gdpr.md",
+          "16_security_whitepaper.md"
+        ],
+        "hit": true,
+        "retrieval_latency_ms": 1.03
+      },
+      {
+        "id": "Q09",
+        "question": "What were the breaking changes introduced in Northwind v2.0?",
+        "ground_truth_source": "13_changelog_v2.0.md",
+        "top_3_sources": [
+          "13_changelog_v2.0.md",
+          "14_changelog_v2.5.md",
+          "01_product_overview.md"
+        ],
+        "hit": true,
+        "retrieval_latency_ms": 1.25
+      },
+      {
+        "id": "Q10",
+        "question": "How long does a refund take to process after a cancellation?",
+        "ground_truth_source": "17_cancellation_refund_policy.md",
+        "top_3_sources": [
+          "17_cancellation_refund_policy.md",
+          "17_cancellation_refund_policy.md",
+          "04_data_privacy_gdpr.md"
+        ],
+        "hit": true,
+        "retrieval_latency_ms": 1.15
+      }
+    ]
+  },
+  "winner": "tie"
+}

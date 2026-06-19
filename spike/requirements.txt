@@ -1,0 +1,17 @@
+# Northwind Support Copilot — De-risk Spike dependencies
+#
+# ADAPTATION NOTE: sentence-transformers is listed here because it is the
+# PRODUCTION embedding model choice documented in design/TECHNICAL_DESIGN.md.
+# However, spike.py itself uses scikit-learn (TfidfVectorizer + TruncatedSVD)
+# as a fully offline, zero-cost embedding substitute, because the sandbox
+# this project was built in blocks egress to huggingface.co (model download)
+# and cannot install the full torch CUDA stack that sentence-transformers
+# depends on. See spike.py header and FINDINGS.md for the full explanation.
+# In an environment with model-hub access, sentence-transformers can be
+# swapped back in by replacing the TfidfEmbedder class in spike.py.
+
+chromadb>=0.5,<2.0
+scikit-learn>=1.3
+langchain-text-splitters>=0.2
+rich>=13.0
+sentence-transformers>=2.2   # production target embedding model (not used by this spike — see note above)
